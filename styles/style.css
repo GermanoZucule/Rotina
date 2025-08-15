@@ -1,0 +1,437 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: sans-serif;
+}
+body {
+  /* background-color: black; */
+  background: linear-gradient(to top left, #00307c, #000 40%);
+  color: #fefe;
+  /* animation: googleDarkSpin 8s linear infinite; */
+
+  background-blend-mode: lighten;
+}
+@keyframes googleDarkSpin {
+  0% {
+    background: linear-gradient(135deg, #d62d20 0%, transparent 50%),
+      /* canto superior esquerdo (vermelho) */
+        linear-gradient(225deg, #008744 0%, transparent 50%),
+      /* canto inferior esquerdo (verde) */
+        linear-gradient(45deg, #0057e7 0%, transparent 50%),
+      /* canto superior direito (azul) */
+        linear-gradient(315deg, #ffa700 0%, transparent 50%),
+      /* canto inferior direito (laranja) */ #000; /* fundo preto */
+  }
+  20% {
+    background: linear-gradient(135deg, #ffa700 0%, transparent 50%),
+      /* canto superior esquerdo (vermelho) */
+        linear-gradient(225deg, #d62d20 0%, transparent 50%),
+      /* canto inferior esquerdo (verde) */
+        linear-gradient(45deg, #008744 0%, transparent 50%),
+      /* canto superior direito (azul) */
+        linear-gradient(315deg, #0057e7 0%, transparent 50%),
+      /* canto inferior direito (laranja) */ #000; /* fundo preto */
+  }
+  40% {
+    background: linear-gradient(135deg, #0057e7 0%, transparent 50%),
+      /* canto superior esquerdo (vermelho) */
+        linear-gradient(225deg, #ffa700 0%, transparent 50%),
+      /* canto inferior esquerdo (verde) */
+        linear-gradient(45deg, #d62d20 0%, transparent 50%),
+      /* canto superior direito (azul) */
+        linear-gradient(315deg, #008744 0%, transparent 50%),
+      /* canto inferior direito (laranja) */ #000; /* fundo preto */
+  }
+  60% {
+    background: linear-gradient(135deg, #008744 0%, transparent 50%),
+      /* canto superior esquerdo (vermelho) */
+        linear-gradient(225deg, #0057e7 0%, transparent 50%),
+      /* canto inferior esquerdo (verde) */
+        linear-gradient(45deg, #ffa700 0%, transparent 50%),
+      /* canto superior direito (azul) */
+        linear-gradient(315deg, #d62d20 0%, transparent 50%),
+      /* canto inferior direito (laranja) */ #000; /* fundo preto */
+  }
+
+  100% {
+    background: linear-gradient(135deg, #d62d20 0%, transparent 50%),
+      /* canto superior esquerdo (vermelho) */
+        linear-gradient(225deg, #008744 0%, transparent 50%),
+      /* canto inferior esquerdo (verde) */
+        linear-gradient(45deg, #0057e7 0%, transparent 50%),
+      /* canto superior direito (azul) */
+        linear-gradient(315deg, #ffa700 0%, transparent 50%),
+      /* canto inferior direito (laranja) */ #000; /* fundo preto */
+  }
+}
+
+img {
+  width: 40px;
+  height: 40px;
+  background-size: cover;
+  border-radius: 50%;
+}
+.chek {
+  color: #00e63ad0;
+}
+.unchek {
+  color: #e60026d0;
+}
+.cabecalho {
+  width: 100%;
+  height: 70px;
+  background: #080024;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  h3 {
+    font-size: 1.4rem;
+  }
+}
+.cabecalho nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+}
+.conteiner {
+  width: 100%;
+  display: flex;
+  gap: 50px;
+  position: relative;
+}
+.div-aside {
+  width: 20%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px 20px 20px 20px;
+}
+.div-aside div {
+  background: rgba(26, 26, 26, 0.867);
+
+  border-radius: 10px;
+  border: 2px solid #fefe;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+
+  p {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.09rem;
+    font-weight: 600;
+    border: none;
+    background: #3200e6;
+    color: #fefe;
+
+    cursor: pointer;
+  }
+  button:hover {
+    background: #22009e;
+  }
+  button:active {
+    background: #3200e6;
+  }
+}
+.div-aside div .semana {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 2px;
+  color: rgba(161, 161, 161, 0.933);
+}
+.div-aside div .tempo-contando {
+  font-size: 1.2rem;
+}
+.aside-tarefas {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  position: sticky;
+  top: 90px;
+  overflow: hidden;
+  overflow: auto;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #1b0170 #222;
+}
+.conteiner .aside-tarefas {
+  background: rgba(26, 26, 26, 0.867);
+  /* margin: 40px 0; */
+  border-radius: 10px;
+  border: 2px solid #fefe;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  color: rgba(145, 145, 145, 0.933);
+  /* position: sticky;
+  top: 10px; */
+}
+/* .conteiner .aside-tarefas ul {
+} */
+.conteiner .aside-tarefas ul li {
+  width: 100%;
+  padding: 10px 10px 10px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  cursor: no-drop;
+  /* background: rgba(15, 15, 15, 0.933); */
+}
+/* .conteiner .aside-tarefas ul li:hover {
+  background: rgba(53, 53, 53, 0.933);
+  zoom: 1.01;
+} */
+.conteiner .aside-tarefas h2 {
+  width: 100%;
+  padding: 0 10px 10px 10px;
+  text-align: center;
+}
+/* Rotina */
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 200;
+}
+.formulario {
+  width: 55%;
+  height: 400px;
+  z-index: 500;
+  background: #d300e6;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 40px;
+  border-radius: 10px;
+  input {
+    width: 80%;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+  button {
+    /* width: 20%; */
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-left: 5px;
+    cursor: pointer;
+    background: #007fe6d0;
+    color: #fefe;
+  }
+  ul {
+    width: 100%;
+    height: 230px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #3200e6 #222;
+  }
+  li {
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid #fff;
+  }
+  li button {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #e60058;
+  }
+}
+.button-add {
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+  border: 2px dotted #ffffff;
+  border-radius: 10px;
+  color: #fefe;
+  background: none;
+  font-size: 0.9rem;
+  background: #0a0a0ab9;
+  cursor: pointer;
+}
+.button-add:hover {
+  background: #5c5c5cb9;
+}
+.todas-rotinas {
+  width: 70%;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px;
+}
+.todas-rotinas .rituais {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+
+  gap: 50px;
+}
+.todas-rotinas .rituais article {
+  width: 50%;
+  /* min-width: 200px; */
+  overflow: auto;
+  height: auto;
+  max-height: 400px;
+  min-height: 100px;
+  background: rgba(26, 26, 26, 0.867);
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 2px solid #fefe;
+  padding: 0 10px 20px 10px;
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+  align-items: center;
+}
+.todas-rotinas .rituais article:hover {
+  background: rgba(51, 51, 51, 0.747);
+  cursor: pointer;
+}
+.todas-rotinas .rituais article h2 {
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+}
+.todas-rotinas .rituais article ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* margin-left: 5px; */
+  gap: 4px;
+}
+
+.todas-rotinas .rituais article ul li,
+.formulario ul li {
+  width: 100%;
+  padding: 10px 10px 10px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  cursor: no-drop;
+  /* background: rgba(15, 15, 15, 0.933); */
+}
+.todas-rotinas .rituais article ul li:hover,
+.formulario ul li:hover {
+  background: rgba(53, 53, 53, 0.933);
+  zoom: 1.01;
+}
+/* Tarefas */
+.todas-rotinas .tarefas {
+  width: 100%;
+  height: auto;
+
+  background: rgba(26, 26, 26, 0.867);
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 2px solid #fefe;
+  padding: 0 10px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.todas-rotinas .tarefas h1 {
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  position: sticky;
+  top: 70px;
+  background: rgb(26, 26, 26);
+}
+.todas-rotinas .tarefas ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* margin-left: 5px; */
+  gap: 4px;
+}
+
+.todas-rotinas .tarefas ul li {
+  width: 100%;
+  padding: 15px 15px 15px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 600ms;
+  /* background: rgba(15, 15, 15, 0.933); */
+}
+.todas-rotinas .tarefas ul li:hover {
+  background: rgba(53, 53, 53, 0.933);
+  zoom: 1.01;
+}
+
+.todas-rotinas .tarefas ul li div {
+  display: flex;
+  gap: 40px;
+}
+
+.todas-rotinas .tarefas ul li div span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  /* background: #0077e6d0; */
+  border: 1px solid #fefe;
+  transition: all 500ms;
+
+  border-radius: 100%;
+  cursor: pointer;
+}
+
+.todas-rotinas .tarefas ul li div .feito:hover {
+  background: #41e600d0;
+  color: #ffffff;
+}
+
+.todas-rotinas .tarefas ul li div .nao-feito:hover {
+  background: #e60026d0;
+  color: #ffffff;
+}
+
+/* estilos estaticos */
+.hiden {
+  display: none;
+}

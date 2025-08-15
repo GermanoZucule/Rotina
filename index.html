@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=all"
+    />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <title>Rotina</title>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <h3>RounTinner</h3>
+      <nav>
+        <ul>
+          <li>
+            <span class="material-symbols-outlined" title="Suporte">
+              support_agent
+            </span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" title="Home page">
+              home
+            </span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" title="Tutorial">
+              developer_guide
+            </span>
+          </li>
+        </ul>
+      </nav>
+      <div>
+        <img src="./image/89f174995a264cd79c3f4a932f088779.jpg" alt="Foto" />
+      </div>
+    </header>
+    <section class="conteiner">
+      <div class="div-aside">
+        <div>
+          <p class="semana">Dia da semana</p>
+          <p class="tempo-contando">00:00:00</p>
+          <p>Gerencie o seu tempo</p>
+          <button>Criar Rotina</button>
+        </div>
+        <aside class="aside-tarefas">
+          <h2>Rotina</h2>
+
+          <ul class="ul-aside">
+            <!-- <li>Acorddar <span>✔</span></li>
+          <li>Orar<span>✔</span></li>
+          <li>Alogamentos<span>✔</span></li>
+          <li>Coridas<span>✖</span></li>
+          <li>Exercicios<span>✔</span></li>
+          <li>Meditação de revisão<span>✔</span></li>
+          <li>Orar<span>✔</span></li> -->
+          </ul>
+        </aside>
+      </div>
+      <section class="todas-rotinas">
+        <div class="over"></div>
+        <form class="formulario hiden">
+          <input
+            id="input-tarefas"
+            class="input-tarefas"
+            name="input-tarefas"
+            placeholder="Escreva a tarefa"
+            required
+          />
+
+          <button type="submit">Criar</button>
+          <ul></ul>
+          <button type="button" class="cancelar">Cancelar</button>
+          <button type="button" class="concluir">Concluir</button>
+        </form>
+        <section class="rituais">
+          <article class="ritual-diurno" title="Editar ritual diurno">
+            <h2>Ritual Diurno</h2>
+            <button
+              class="button-add add-dia"
+              title="Adicione a rotina Matinal"
+            >
+              <span class="material-symbols-outlined"> add_circle </span
+              >adicionar Rotina
+            </button>
+            <ul class="tarefas-manha"></ul>
+          </article>
+          <article class="ritual-noturno" title="Editar ritual Noturno">
+            <h2>Ritual Noturno</h2>
+            <button
+              class="button-add add-noite"
+              title="Adicione a rotina Noturna"
+            >
+              <span class="material-symbols-outlined"> add_circle </span
+              >adicionar Rotina
+            </button>
+            <ul class="tarefas-noite"></ul>
+          </article>
+        </section>
+        <main class="tarefas">
+          <h1>Validação das Tarefas</h1>
+          <ul>
+            <!-- <li>
+              Acorddar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Alogamentos
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Coridas
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Exercicios
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Meditação de revisão
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li>
+            <li>
+              Orar
+              <div>
+                <span class="nao-feito">✖</span>
+                <span class="feito">✔</span>
+              </div>
+            </li> -->
+          </ul>
+        </main>
+      </section>
+    </section>
+    <script src="./JS/script.js"></script>
+  </body>
+</html>
