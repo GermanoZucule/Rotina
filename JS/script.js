@@ -29,12 +29,7 @@ const dadosD = localStorage.getItem("Diurno");
 const arrayDiurno = dadosD ? JSON.parse(dadosD) : [];
 const dadosN = localStorage.getItem("Noturno");
 const arrayNoturno = dadosN ? JSON.parse(dadosN) : [];
-const arrayRotina = [
-  "Estudar Js",
-  "Estudar biblia",
-  "Alimentação",
-  "Estudar JS",
-];
+const arrayRotina = JSON.parse(localStorage.getItem("Rotina")) || [];
 
 // Manipulando o DOM dos rituais
 const tarefasManha = document.querySelector(".tarefas-manha");
@@ -375,3 +370,81 @@ setInterval(() => {
   ulAside.innerHTML = "";
   checar();
 }, 2000);
+
+// Cria Tarefas
+const paiTarefas = document.querySelector(".criacao-rotina");
+
+function criarTarefas() {
+  const button = document.createElement("button");
+  button.classList.add("button-cocluir");
+  button.innerText = "Concluir";
+  arrayRotina.forEach((e, index) => {
+    const input = document.createElement("input");
+    input.placeholder = "Escreva a Tarefa";
+    input.classList.add("digita-rotina");
+    input.type = "text";
+    input.id = `${index}`;
+    input.value = e;
+
+    paiTarefas.append(input, button);
+  });
+}
+
+for (let rotin in arrayRotina) {
+  if (
+    arrayRotina[rotin] == "" ||
+    arrayRotina[rotin] == null ||
+    arrayRotina[rotin] == "empty"
+  ) {
+    arrayRotina.splice(rotin, 1);
+  }
+  console.log(arrayRotina[rotin]);
+}
+if (!arrayRotina.length) {
+  const button = document.createElement("button");
+  button.classList.add("novas-T");
+  button.innerHTML = `<span class="material-symbols-outlined"> add_circle </span
+              >Adicionar Tarefa`;
+  paiTarefas.appendChild(button);
+} else {
+  const button = document.createElement("button");
+  button.classList.add("novas-T");
+  button.classList.add("novas-T2");
+  button.innerHTML = `<span class="material-symbols-outlined"> add_circle </span
+              >`;
+  paiTarefas.appendChild(button);
+}
+
+// events
+paiTarefas.addEventListener("click", (e) => {
+  const el = e.target;
+  if (el.classList.contains("digita-rotina")) {
+    console.log(el.value);
+    const index = el.id;
+    el.onblur = () => {
+      arrayRotina[index] = el.value;
+      console.log(arrayRotina);
+      localStorage.setItem("Rotina", JSON.stringify(arrayRotina));
+    };
+  }
+  if (el.classList.contains("novas-T")) {
+    const input = document.createElement("input");
+    input.placeholder = "Escreva a Tarefa";
+    input.classList.add("digita-rotina");
+    input.type = "text";
+    input.id = arrayRotina.length + 1;
+    // el.onblur = () => {
+    //   arrayRotina.push(input.value);
+    //   localStorage.setItem("Rotina", JSON.stringify(arrayRotina));
+    // };
+    paiTarefas.appendChild(input);
+  }
+  if (el.classList.contains("button-cocluir")) {
+    document.body.style.overflow = "auto";
+    // const over = document.querySelector(".over");
+    // over.classList.toggle("overlay");
+    paiTarefas.classList.toggle("hiden");
+  }
+  console.log(el);
+});
+criarTarefas();
