@@ -243,6 +243,13 @@ setInterval(() => {
 // main da pagina(lista checagem)
 let lvalidacao = [];
 const listacomp = localStorage.getItem("Validação");
+// for (let e; e >= lvalidacao.length; e++) {
+//   if (e == "null" || e == "undefined" || e == "empty") {
+//     console.log(lvalidacao[e]);
+//     lvalidacao[e].splice(e, 1);
+//     localStorage.setItem("Validação", JSON.stringify(lvalidacao));
+//   }
+// }
 if (listacomp) {
   try {
     lvalidacao = JSON.parse(listacomp);
@@ -310,6 +317,7 @@ mainTarefas.addEventListener("click", (e) => {
 });
 function criarListaCompleta() {
   ulTarefaas.innerHTML = "";
+
   lvalidacao.map((e, index) => {
     const div = document.createElement("div");
     const span = document.createElement("span");
@@ -344,6 +352,9 @@ function criarListaCompleta() {
     }
   });
 }
+lvalidacao.length == 0
+  ? (mainTarefas.style.display = "none")
+  : (mainTarefas.style.display = "flex");
 criarListaCompleta();
 
 // Senção aside
@@ -373,10 +384,11 @@ setInterval(() => {
 
 // Cria Tarefas
 const paiTarefas = document.querySelector(".criacao-rotina");
+const botaoCriar = document.querySelector(".botao-criar");
 
 function criarTarefas() {
   const button = document.createElement("button");
-  button.classList.add("button-cocluir");
+  button.classList.add("button-concluir");
   button.innerText = "Concluir";
   arrayRotina.forEach((e, index) => {
     const input = document.createElement("input");
@@ -395,11 +407,13 @@ for (let rotin in arrayRotina) {
     arrayRotina[rotin] == "" ||
     arrayRotina[rotin] == null ||
     arrayRotina[rotin] == "empty"
+    // arrayRotina[rotin] == "undefined"
   ) {
     arrayRotina.splice(rotin, 1);
   }
   console.log(arrayRotina[rotin]);
 }
+
 if (!arrayRotina.length) {
   const button = document.createElement("button");
   button.classList.add("novas-T");
@@ -416,6 +430,11 @@ if (!arrayRotina.length) {
 }
 
 // events
+botaoCriar.addEventListener("click", () => {
+  const over = document.querySelector(".styled");
+  over.classList.toggle("overlay");
+  paiTarefas.classList.toggle("hiden");
+});
 paiTarefas.addEventListener("click", (e) => {
   const el = e.target;
   if (el.classList.contains("digita-rotina")) {
@@ -423,7 +442,7 @@ paiTarefas.addEventListener("click", (e) => {
     const index = el.id;
     el.onblur = () => {
       arrayRotina[index] = el.value;
-      console.log(arrayRotina);
+
       localStorage.setItem("Rotina", JSON.stringify(arrayRotina));
     };
   }
@@ -432,19 +451,61 @@ paiTarefas.addEventListener("click", (e) => {
     input.placeholder = "Escreva a Tarefa";
     input.classList.add("digita-rotina");
     input.type = "text";
-    input.id = arrayRotina.length + 1;
+    input.id = arrayRotina.length;
     // el.onblur = () => {
     //   arrayRotina.push(input.value);
     //   localStorage.setItem("Rotina", JSON.stringify(arrayRotina));
     // };
     paiTarefas.appendChild(input);
   }
-  if (el.classList.contains("button-cocluir")) {
+  if (el.classList.contains("button-concluir")) {
     document.body.style.overflow = "auto";
-    // const over = document.querySelector(".over");
-    // over.classList.toggle("overlay");
+    const over = document.querySelector(".styled");
+    over.classList.toggle("overlay");
     paiTarefas.classList.toggle("hiden");
   }
   console.log(el);
 });
 criarTarefas();
+
+// Saudaçoes
+const saudaCoes = document.querySelector(".saudacoes");
+function bemvindo() {
+  document.body.style.overflow = "hidden";
+  const over = document.querySelector(".styled");
+  over.classList.toggle("overlay2");
+
+  const p = saudaCoes.querySelector("p");
+  const button = saudaCoes.querySelector("button");
+  const span = saudaCoes.querySelector("span");
+
+  span.innerText = "👋";
+  p.innerHTML = "Bem vindo </br>ao</br> RounTinner";
+  button.innerText = "Next";
+}
+
+saudaCoes.addEventListener("click", (e) => {
+  const el = e.target;
+
+  if (el.innerHTML == "Concluir") {
+    saudaCoes.classList.add("hiden");
+    document.body.style.overflow = "auto";
+    const over = document.querySelector(".styled");
+    over.classList.toggle("overlay2");
+    document.body.style.overflow = "auto";
+  }
+  if (el.innerHTML == "Next") {
+    const p = saudaCoes.querySelector("p");
+    const button = saudaCoes.querySelector("button");
+    const span = saudaCoes.querySelector("span");
+
+    span.innerText = "😊";
+    p.innerText = "Sertifique-se de criar primeiro Os rituais";
+    button.innerText = "Concluir";
+  }
+});
+
+if (lvalidacao.length === 0) {
+  bemvindo();
+  saudaCoes.classList.remove("hiden");
+}
